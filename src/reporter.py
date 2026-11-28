@@ -16,3 +16,14 @@ class DataFrameReporter:
         print(f'Количество строк: {rows_count}')
         print(f'Количество дубликатов: {duplicates_count}')
         print(f'Доля дубликатов: {format(duplicates_share, self.percent_format)}')
+        if self.include_all:
+            print(df.describe(include='all'))
+        else:
+            print(df.describe())
+
+        missing_count = df.isna().sum().sum()
+        print('Количество пропусков:', missing_count)
+
+        total_cells = df.shape[0] * df.shape[1]
+        missing_share = missing_count / total_cells if total_cells else 0.0
+        print('Доля пропусков:', format(missing_share, self.float_format))
